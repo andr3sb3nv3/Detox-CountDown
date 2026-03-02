@@ -11,6 +11,7 @@ import CompanyHeader from '../components/CompanyHeader';
 import Modal from '../components/ui/Modal';
 import Toast from '../components/ui/Toast';
 import AppGuideAssistant from '../components/AppGuideAssistant';
+import DetoxTracker from '../components/DetoxTracker';
 import { formatDateFriendly } from '../utils/dateUtils';
 import { CanvasProps, Goal, ResourceData } from '../types';
 import { RESOURCES_DB } from '../constants';
@@ -728,6 +729,11 @@ const PersonalCanvas: React.FC<CanvasProps> = ({
             )}
           </div>
 
+          {/* Detox Tracker Section */}
+          <div className="order-2 md:order-none">
+            <DetoxTracker user={user} language={language} readOnly={readOnly} />
+          </div>
+
           <div className="order-3 md:order-none bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-6 flex-1">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-xl font-bold flex items-center gap-2 text-slate-900 dark:text-white"><CheckCircle2 className="text-green-500" /> {t.goalsTitle} {isToday ? t.goalsToday : `${t.goalsOf} ${formatDateFriendly(currentDate, language)}`}</h2>
@@ -814,6 +820,8 @@ const PersonalCanvas: React.FC<CanvasProps> = ({
               )}
             </div>
           </div>
+
+          {/* Detox Tracker Section was here */}
         </div>
 
         <div className="contents md:flex md:flex-col md:col-span-4 md:gap-6">
@@ -880,7 +888,7 @@ const PersonalCanvas: React.FC<CanvasProps> = ({
             })}
           </div>
           
-          <div className="order-3 md:order-none bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-6 flex flex-col justify-center">
+          <div className="order-4 md:order-none bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-6 flex flex-col justify-center">
              <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4 flex items-center gap-2">
                 <Mic size={16} className="text-indigo-500"/> {t.audio.voiceNoteTitle}
              </h3>
@@ -951,14 +959,14 @@ const PersonalCanvas: React.FC<CanvasProps> = ({
              )}
           </div>
 
-          <div className="order-4 md:order-none bg-cyan-50 dark:bg-cyan-900/20 rounded-2xl p-6 border border-cyan-200 dark:border-cyan-800/50">
+          <div className="order-6 md:order-none bg-cyan-50 dark:bg-cyan-900/20 rounded-2xl p-6 border border-cyan-200 dark:border-cyan-800/50 flex-1">
             <div className="flex justify-between items-center mb-2">
                 <h2 className="font-bold text-cyan-800 dark:text-cyan-300 flex gap-2"><BookOpen size={18}/> Diario</h2>
             </div>
             <textarea disabled={readOnly} className="w-full h-24 bg-transparent resize-none focus:outline-none text-slate-700 dark:text-slate-300 text-sm placeholder:text-cyan-700/50 dark:placeholder:text-cyan-500/50" value={reflection} onChange={e => setReflection(e.target.value)} placeholder={isToday ? t.journalPlaceholder : `${t.journalPastPlaceholder} ${formatDateFriendly(currentDate, language)}?`} />
           </div>
 
-          <div className="order-5 md:order-none bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700">
+          <div className="order-7 md:order-none bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700">
             {isToday && !readOnly ? (
               <button onClick={() => setShowResetConfirm(true)} className="w-full text-xs text-slate-400 flex justify-center gap-1 hover:text-slate-600 dark:hover:text-slate-300 font-medium py-2"><RotateCcw size={12}/> {t.resetDay}</button>
             ) : (

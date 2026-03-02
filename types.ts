@@ -3,6 +3,14 @@ import { User } from 'firebase/auth';
 export type Language = 'es' | 'en' | 'fr' | 'de' | 'it' | 'ru' | 'zh';
 export type Theme = 'light' | 'dark' | 'system';
 
+export interface DetoxChallenge {
+  id: string;
+  title: string;
+  totalDays: number;
+  startDate: string; // ISO string YYYY-MM-DD
+  isActive: boolean;
+}
+
 export interface Goal {
   id: number;
   text: string;

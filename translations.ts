@@ -77,6 +77,13 @@ export const TRANSLATIONS: Record<Language, any> = {
     snapshots: "Snapshots",
     guideTitle: "Guía de Indicadores",
     viewDetails: "Ver detalles",
+    detoxTitle: "Detox & Retos",
+    detoxPlaceholder: "Ej: 90 días sin alcohol",
+    detoxDaysLabel: "Días Totales",
+    detoxStartBtn: "Comenzar",
+    detoxRemaining: "Días Restantes",
+    detoxEmpty: "No hay retos activos. ¡Comienza uno hoy!",
+    detoxNameLabel: "Nombre del Reto",
     
     // Audio
     audio: {
@@ -292,6 +299,13 @@ export const TRANSLATIONS: Record<Language, any> = {
     snapshots: "Snapshots",
     guideTitle: "Indicators Guide",
     viewDetails: "View details",
+    detoxTitle: "Detox & Challenges",
+    detoxPlaceholder: "e.g. 90 days no alcohol",
+    detoxDaysLabel: "Total Days",
+    detoxStartBtn: "Start",
+    detoxRemaining: "Days Left",
+    detoxEmpty: "No active challenges. Start one today!",
+    detoxNameLabel: "Challenge Name",
 
     // Audio
     audio: {
